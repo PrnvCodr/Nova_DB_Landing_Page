@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NovaDB — A lightweight relational database engine written in modern C++20 with zero third-party database dependencies.">
+  <title>NovaDB — Relational Database Built From Scratch</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="tech-text.js" defer></script>
+  <script src="lattice-loader.js" defer></script>
+  <script src="slide-commit.js" defer></script>
+  <script src="sling-button.js" defer></script>
+  <script src="glow-cursor.js" defer></script>
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <div id="novadb-glow-cursor" class="glow-cursor" aria-hidden="true">
+    <canvas class="glow-cursor__canvas"></canvas>
+  </div>
+
+  <div class="page-wrapper">
+    <!-- Floating Top Navigation Bar -->
+    <header class="site-header">
+      <nav class="navbar" aria-label="Primary Navigation">
+        <a href="#top" class="brand">
+          <span class="brand-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5.5" rx="7.5" ry="3"></ellipse>
+              <path d="M4.5 5.5v6.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V5.5"></path>
+              <path d="M4.5 12v6.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V12"></path>
+            </svg>
+          </span>
+          <span class="brand-name">NOVADB</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#top" class="nav-link active" aria-current="page">Home</a></li>
+          <li><a href="#architecture" class="nav-link">Architecture</a></li>
+          <li><a href="https://github.com/PrnvCodr/NovaDB_a_DB_in_Core_Cpp" target="_blank" rel="noopener noreferrer" class="nav-link">Docs</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <span class="tech-badge tech-badge--orange">C++20 ENGINE</span>
+          <span class="tech-badge tech-badge--muted">ZERO-DEPS</span>
+          <span id="novadb-github-sling"></span>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero Centerpiece -->
+    <main id="top" class="main-content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text">Parse, plan, and execute from scratch.</span>
+          <span class="status-divider" aria-hidden="true">|</span>
+          <span id="novadb-lattice-loader" class="status-highlight">Engine Ready</span>
+        </div>
+
+        <h1 id="hero-title" class="hero-headline">
+          <span id="novadb-tech-text" class="tech-text tech-text-hero" role="img" aria-label="NOVADB">
+            <canvas class="tech-text-canvas"></canvas>
+          </span>
+          <span class="headline-secondary">Relational Database Built From Scratch</span>
+        </h1>
+
+        <p class="hero-description">
+          A lightweight relational database engine written in modern C++20 with zero third-party database dependencies. Featuring a custom SQL lexer and parser, B+ tree indexing, LRU buffer pool, slotted-page storage, and write-ahead logging served over a Drogon REST API.
+        </p>
+
+        <div class="cta-wrapper">
+          <div id="novadb-slide-launch"></div>
+        </div>
+
+        <div class="try-row" role="group" aria-label="Sample engine capabilities">
+          <span class="try-label">Try:</span>
+          <div class="try-pills">
+            <a href="#architecture" class="query-pill">SELECT * FROM users</a>
+            <a href="#architecture" class="query-pill">B+ Tree Index Scan</a>
+            <a href="#architecture" class="query-pill">BEGIN / ROLLBACK</a>
+            <a href="#architecture" class="query-pill">4KB Buffer Pool</a>
+          </div>
+        </div>
+
+        <div class="creator-badge">
+          <span class="creator-prefix">Built by</span>
+          <span class="creator-icon" aria-hidden="true">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </span>
+          <span class="creator-name">Pranav</span>
+        </div>
+      </section>
+
+      <!-- Architecture & Core Specs Strip -->
+      <section id="architecture" class="specs-section" aria-label="Core Architecture Specifications">
+        <div class="specs-grid">
+          <article class="spec-card">
+            <div class="spec-header">
+              <span class="spec-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 17l6-6-6-6"></path>
+                  <path d="M12 19h8"></path>
+                </svg>
+              </span>
+              <h2 class="spec-title">SQL Pipeline</h2>
+            </div>
+            <p class="spec-copy">Hand-written Lexer &rarr; Recursive-Descent Parser &rarr; AST &amp; Query Planner</p>
+          </article>
+
+          <article class="spec-card">
+            <div class="spec-header">
+              <span class="spec-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="6" rx="2"></rect>
+                  <rect x="3" y="14" width="18" height="6" rx="2"></rect>
+                  <path d="M7 7h.01"></path>
+                  <path d="M7 17h.01"></path>
+                </svg>
+              </span>
+              <h2 class="spec-title">Storage &amp; Memory</h2>
+            </div>
+            <p class="spec-copy">4 KB Slotted Pages, LRU Buffer Pool &amp; Append-Only WAL</p>
+          </article>
+
+          <article class="spec-card">
+            <div class="spec-header">
+              <span class="spec-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                  <path d="M2 17l10 5 10-5"></path>
+                  <path d="M2 12l10 5 10-5"></path>
+                </svg>
+              </span>
+              <h2 class="spec-title">Full Stack</h2>
+            </div>
+            <p class="spec-copy">C++20 + Drogon REST API paired with a Next.js SQL Workspace</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Bottom Footer Bar -->
+    <footer class="site-footer">
+      <div class="footer-bar">
+        <div class="footer-left">
+          <div class="footer-brand">
+            <span class="brand-badge brand-badge--sm" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5.5" rx="7.5" ry="3"></ellipse>
+                <path d="M4.5 5.5v6.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V5.5"></path>
+                <path d="M4.5 12v6.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V12"></path>
+              </svg>
+            </span>
+            <span class="brand-name">NOVADB</span>
+          </div>
+          <p class="footer-subtext">No SQLite or PostgreSQL under the hood. Every query runs on custom C++20 pages.</p>
+        </div>
+
+        <div class="footer-right">
+          <span class="copyright">COPYRIGHT 2026 NOVADB</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
