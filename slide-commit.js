@@ -510,7 +510,9 @@
         landingDip: 0.026,
         holdMs: 2000,
         onDone: () => {
-          window.open('https://nova-db-a-db-in-core-cpp.vercel.app/', '_blank', 'noopener,noreferrer');
+          setTimeout(() => {
+            window.location.href = 'https://nova-db-a-db-in-core-cpp.vercel.app/';
+          }, 900);
         }
       });
     }
